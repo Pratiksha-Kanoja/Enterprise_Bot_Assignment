@@ -17,7 +17,8 @@ export async function seed() {
   }
 
   const adminKey = 'admin'
-  if (!(await User.findOne({ usernameKey: adminKey }))) {
+  const existingAdmin = await User.findOne({ usernameKey: adminKey })
+  if (!existingAdmin) {
     await User.create({
       username: 'admin',
       usernameKey: adminKey,
@@ -25,6 +26,10 @@ export async function seed() {
       role: 'admin',
     })
     console.log('Seeded admin user')
+  } else if (existingAdmin.role !== 'admin') {
+    existingAdmin.role = 'admin'
+    await existingAdmin.save()
+    console.log('Promoted existing admin user to the admin role')
   }
 
   if (await User.findOne({ usernameKey: 'rahul' })) return
