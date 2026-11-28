@@ -39,6 +39,12 @@ build/Release
 
 # Dependency directories
 node_modules/
+
+# Local MongoDB started by the API
+server/.mongo
+
+# Create React App build
+client/build
 jspm_packages/
 
 # Snowpack dependency directory (https://snowpack.dev/)
